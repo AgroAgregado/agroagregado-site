@@ -1,1 +1,32 @@
-
+backend:
+  name: github
+  repo: AgroAgregado/agroagregado-site
+  branch: main
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+locale: "pt"
+collections:
+  - name: "artigos"
+    label: "Artigos"
+    folder: "content/artigos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime" }
+      - { label: "Autor", name: "author", widget: "select", options: ["Feliciano Canequetela Marcolino", "Paulo Bumba Cambissa"] }
+      - { label: "Foto de capa", name: "image", widget: "image", required: false }
+      - { label: "Resumo", name: "summary", widget: "text", required: false }
+      - { label: "Texto", name: "body", widget: "markdown" }
+  - name: "publicacoes"
+    label: "Publicações"
+    folder: "content/publicacoes"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Autor", name: "author", widget: "select", options: ["Feliciano Canequetela Marcolino", "Paulo Bumba Cambissa"] }
+      - { label: "Tipo", name: "kind", widget: "select", options: ["Artigo científico", "Trabalho em congresso", "TCC", "Dissertação", "Artigo técnico"] }
+      - { label: "Ano", name: "year", widget: "number", value_type: "int" }
+      - { label: "Link do original", name: "link", widget: "string" }
+      - { label: "Resumo curto", name: "summary", widget: "text", required: false }
