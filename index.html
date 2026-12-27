@@ -3,9 +3,354 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editar site — AgroAgregado</title>
+<title>AgroAgregado — Consultoria Agronômica</title>
+<meta name="description" content="Consultoria agronômica no Brasil e em Angola: solo, nutrição de plantas, sementes, plantabilidade, hortaliças, grãos, café, estufas e treinamentos. Diagnosticar, medir e só depois recomendar.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#123d26;--verde2:#1b5a37;--dourado:#c9a227;--creme:#f8f5ec;--tinta:#1e2a22;--muted:#5a6b5f;--card:#fff;--linha:#e3ddcb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.65}
+h1,h2,h3{font-family:'Lora',Georgia,serif;line-height:1.2;color:var(--verde)}
+a{color:var(--verde2)}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,245,236,.96);border-bottom:1px solid var(--linha)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.nav img{width:44px;height:44px;object-fit:cover;border-radius:50%}
+.brand{font-family:'Lora',serif;font-weight:700;font-size:1.15rem;color:var(--verde);text-decoration:none;white-space:nowrap}
+.menu{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu a{padding:8px 10px;text-decoration:none;color:var(--tinta);font-size:.92rem;white-space:nowrap;border-radius:8px}
+.menu a:hover{background:#eee8d5}
+.hero{background:linear-gradient(160deg,var(--verde) 0%,#0d2f1d 70%);color:#f2efe2;padding:64px 18px 56px;text-align:center}
+.hero img{width:120px;height:120px;object-fit:cover;border-radius:50%;margin:0 auto 18px;border:3px solid var(--dourado)}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0}
+.hero p{max-width:720px;margin:14px auto;font-size:1.08rem;color:#e6e2cf}
+.btn{display:inline-block;background:var(--dourado);color:var(--verde);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:999px;margin:8px 6px 0}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #cfd8c9}
+section{max-width:1120px;margin:auto;padding:56px 18px 8px}
+section>h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 6px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px}
+.card h3{margin:.1em 0 .4em;font-size:1.18rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--verde);background:#f0e6c4;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.person{background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.person img{width:100%;height:230px;object-fit:cover;object-position:center 28%}
+.person .body{padding:20px 22px}
+.person h3{margin:0 0 2px}.role{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+.links a{margin-right:14px;font-weight:600;text-decoration:none}
+details{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-family:'Lora',serif;font-weight:600;color:var(--verde);font-size:1.08rem}
+.panel{background:#0e2417;color:#e9f0e4;border-radius:18px;padding:24px;margin-bottom:20px}
+.panel h3{color:#fff;margin-top:0}
+.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #2c4a36;padding:8px 0;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.ticker span{display:inline-block;animation:roll 28s linear infinite}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rates{display:flex;flex-wrap:wrap;gap:26px;font-variant-numeric:tabular-nums}
+.rates b{font-size:1.7rem;color:#fff;display:block}
+.up{color:#7dd87d}.down{color:#ff9a8a}
+canvas{width:100%;height:180px;background:#122e1e;border-radius:12px;margin-top:14px}
+.range button{background:#1c3d29;color:#e9f0e4;border:1px solid #35573f;border-radius:999px;padding:6px 16px;margin-right:8px;cursor:pointer;font:inherit}
+.range button.on{background:var(--dourado);color:var(--verde);font-weight:700}
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.city{border-radius:16px;padding:20px;color:#fff;min-height:170px;position:relative;overflow:hidden;background:linear-gradient(160deg,#3a7ca5,#79b5d9)}
+.city.night{background:linear-gradient(160deg,#101c33,#24365c)}
+.city.rain{background:linear-gradient(160deg,#46586b,#6d8299)}
+.city.cloud{background:linear-gradient(160deg,#6b7f8f,#9db2c2)}
+.city h3{color:#fff;margin:0}.city .temp{font-size:2.4rem;font-weight:700;line-height:1.1}
+.city .sky{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.sun{position:absolute;top:16px;right:18px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#f6c945);box-shadow:0 0 34px 12px rgba(246,201,69,.55);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.cloudshape{position:absolute;width:110px;height:34px;background:rgba(255,255,255,.85);border-radius:999px;animation:drift 14s linear infinite}
+@keyframes drift{from{transform:translateX(-130px)}to{transform:translateX(340px)}}
+.drop{position:absolute;top:-14px;width:2px;height:14px;background:rgba(220,238,255,.9);animation:fall 1s linear infinite}
+@keyframes fall{to{transform:translateY(200px)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.moon{position:absolute;top:16px;right:20px;width:42px;height:42px;border-radius:50%;box-shadow:12px 6px 0 0 #f4ecd2;transform:rotate(-24deg)}
+.news li{margin-bottom:12px}.news small{color:var(--muted)}
+form{display:grid;gap:12px;max-width:560px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--linha);border-radius:10px;background:#fff;width:100%}
+button.send{background:var(--verde2);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+footer{background:var(--verde);color:#dfe6d8;margin-top:64px;padding:36px 18px;text-align:center}
+footer a{color:#f0d98a}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#08351b;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+@media(max-width:640px){.person img{height:200px}.hero{padding-top:44px}}
+</style>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<header><nav class="nav">
+<img src="assets/logo.jpg" alt="Logo AgroAgregado">
+<a class="brand" href="#inicio">AgroAgregado</a>
+<div class="menu">
+<a href="#inicio">Início</a><a href="#equipe">Equipe</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#publicacoes">Publicações</a><a href="#artigos">Artigos</a><a href="#agro-hoje">Agro hoje</a><a href="#contato">Contato</a>
+</div></nav></header>
+
+<div class="hero" id="inicio">
+<img src="assets/logo.jpg" alt="AgroAgregado — Consultoria Agronômica">
+<h1>Produzir mais, sem desperdiçar.</h1>
+<p>Somos a AgroAgregado, consultoria agronômica no Brasil e em Angola. O nosso trabalho começa no campo: diagnosticar, medir e só depois recomendar — solo bem manejado, semente bem plantada e decisão com base em dados, não em promessa.</p>
+<a class="btn" href="#contato">Pedir um diagnóstico</a>
+<a class="btn ghost" href="#servicos">Ver serviços</a>
+</div>
+
+<section id="equipe">
+<h2>Equipe</h2>
+<p class="lead">Duas frentes que se completam: solo e nutrição de um lado; sementes e plantabilidade do outro.</p>
+<div class="team">
+<article class="person">
+<img src="assets/feliciano-trigo.jpg" alt="Feliciano Marcolino numa lavoura de trigo">
+<div class="body">
+<h3>Feliciano Canequetela Marcolino</h3>
+<p class="role">Engenheiro agrônomo · Mestre em Ciência do Solo (UFPR) · MBA em Agribusiness (USP/Esalq)</p>
+<p>Trabalho com solo, nutrição de plantas, hortaliças e café, e com consultoria técnica e comercial. São 5 anos de experiência no Brasil, sempre com a mesma ideia: ler a análise, corrigir o que precisa e adubar sem jogar dinheiro fora.</p>
+<p class="links"><a href="https://www.linkedin.com/in/feliciano-marcolino-2291b8199" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/feliciano_agro/" target="_blank" rel="noopener">Instagram @feliciano_agro</a></p>
+</div></article>
+<article class="person">
+<img src="assets/paulo-algodao.jpg" alt="Paulo Bumba Cambissa numa lavoura de algodão">
+<div class="body">
+<h3>Paulo Bumba Cambissa</h3>
+<p class="role">Engenheiro agrônomo · Pesquisador de doutorado na USP ESALQ, Piracicaba</p>
+<p>Passou pela Corteva e pela Maggi, com sementes de soja e algodão. Entende de plantio, produção de sementes, plantabilidade, redução de perdas e manejo fitossanitário integrado — a parte que decide se a lavoura nasce bem ou nasce torta.</p>
+<p class="links"><a href="https://www.linkedin.com/in/paulo-bumba-cambissa-5937101a4" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/paulo_bumba21/" target="_blank" rel="noopener">Instagram @paulo_bumba21</a></p>
+</div></article>
+</div>
+</section>
+
+<section id="servicos">
+<h2>Serviços</h2>
+<p class="lead">Sem preço de prateleira: cada área tem o seu tamanho, a sua cultura e o seu problema. Fala connosco e montamos a proposta certa.</p>
+<div class="grid">
+<div class="card"><h3>Diagnóstico e plano de ação</h3><p>Visita ou análise à distância, leitura do solo e da lavoura, e um plano claro do que fazer primeiro, com custo e ordem de prioridade.</p></div>
+<div class="card"><h3>Solo e nutrição de plantas</h3><p>Interpretação de análise de solo, calagem, gessagem e adubação por fase da cultura, sem desperdício de insumo.</p></div>
+<div class="card"><h3>Sementes e plantabilidade</h3><p>Escolha de cultivar, qualidade de semente, regulagem de plantio, estande e redução de perdas na semeadura e na colheita.</p></div>
+<div class="card"><h3>Hortaliças (HF)</h3><p>Tomate tutorado e rasteiro, brássicas, cebola e folhosas: preparo de canteiro, nutrição, água e manejo fitossanitário.</p></div>
+<div class="card"><h3>Grãos, café e cana</h3><p>Soja, milho, feijão, trigo, arroz, café e cana-de-açúcar, com manejo adaptado à realidade de cada região, no Brasil e em Angola.</p></div>
+<div class="card"><h3>Estufas e hidroponia</h3><p>Diagnóstico de estufa, escolha de cultura, piloto medido antes de escalar e venda semanal fechada antes de encher a estrutura.</p></div>
+<div class="card"><h3>Manejo fitossanitário e bioinsumos</h3><p>Monitoramento, nível de ação, rotação de moléculas e uso de bioinsumos com critério, sem receita pronta.</p></div>
+<div class="card"><h3>Treinamentos e mentoria</h3><p>Formação prática para proprietários, técnicos e trabalhadores, e acompanhamento remoto contínuo para equipas no campo.</p></div>
+</div>
+</section>
+
+<section id="trabalhos">
+<h2>Trabalhos e materiais</h2>
+<p class="lead">Aqui separamos o que já foi feito do que é projeto e material desenvolvido. Credibilidade também é não exagerar.</p>
+<div class="grid">
+<div class="card"><span class="tag">Material desenvolvido</span><h3>Treinamento de brássicas</h3><p>Manual e apresentação para repolho, couve e alface, pensado para dono, técnico e trabalhador: solo, nutrição, água e controle de pragas e doenças.</p></div>
+<div class="card"><span class="tag">Proposta</span><h3>Diagnóstico de estufa + 4 ha</h3><p>Estudo para trocar milho em área pequena por hortaliças de maior valor, com piloto de hidroponia medido antes de escalar.</p></div>
+<div class="card"><span class="tag">Material desenvolvido</span><h3>Protocolos de tomate</h3><p>Manejo de tomate industrial, envarado e em estufa, com adubação organizada por fases fenológicas e adaptação para Angola.</p></div>
+<div class="card"><span class="tag">Projeto</span><h3>Café de 40 ha no Bié</h3><p>Projeto de café arábica adensado (3,0 × 0,5 m) em Nharea/Andulo, com irrigação por gotejamento, setores, reservatório e estudo de viabilidade.</p></div>
+<div class="card"><span class="tag">Material desenvolvido</span><h3>Manejo e conservação de solos</h3><p>Curso e palestra para público técnico e leigo, com dinâmicas de grupo e aplicação prática em agricultura tropical.</p></div>
+<div class="card"><span class="tag">Portfólio</span><h3>Consultoria para Angola</h3><p>Portfólio institucional da AgroAgregado: formatos de consultoria, piloto antes de escalar, curso a distância e mentoria.</p></div>
+</div>
+</section>
+
+<section id="publicacoes">
+<h2>Publicações</h2>
+<p class="lead">Trabalho científico nosso, com link para o original. Nada de copiar texto de revista: aqui fica a referência e o caminho.</p>
+<h3>Feliciano Canequetela Marcolino</h3>
+<div class="grid">
+<div class="card"><span class="tag">Artigo · 2022</span><h3>Soil Structural Quality and Relationships With Root Properties in Single and Integrated Farming Systems</h3><p>Frontiers in Environmental Science. Qualidade estrutural do solo e raízes em sistemas integrados de produção.</p><a href="https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.901302" target="_blank" rel="noopener">Ler o artigo</a></div>
+<div class="card"><span class="tag">Artigo · 2021</span><h3>Irrigação com água salina em quatro cultivares de fava</h3><p>Revista Ciência Agronômica (UFC), como coautor. Tolerância de cultivares de fava à salinidade.</p><a href="https://periodicos.ufc.br/revistacienciaagronomica/article/download/84953/229105/321447" target="_blank" rel="noopener">Ler o artigo</a></div>
+<div class="card"><span class="tag">Dissertação · 2021</span><h3>Estrutura do solo em sistemas agropecuários e sua relação em parâmetros radiculares</h3><p>Mestrado em Ciência do Solo, UFPR.</p><a href="https://hdl.handle.net/1884/73456" target="_blank" rel="noopener">Abrir no repositório</a></div>
+<div class="card"><span class="tag">TCC · 2018</span><h3>Crescimento inicial de cultivares de fava irrigadas com águas salinas</h3><p>Trabalho de conclusão de curso em Agronomia, UNILAB.</p><a href="https://repositorio.unilab.edu.br/jspui/handle/123456789/3436" target="_blank" rel="noopener">Abrir no repositório</a></div>
+</div>
+<h3 style="margin-top:34px">Paulo Bumba Cambissa</h3>
+<div class="grid">
+<div class="card"><span class="tag">Congresso · 2023 · 1.º autor</span><h3>Formas de adubação potássica na cultura do gergelim</h3><p>VIII Inovagri International Meeting. Potássio convencional vs. fertirrigado no gergelim.</p><a href="https://icolibri.com.br/2023/public/__anais/TC1120052.pdf" target="_blank" rel="noopener">Ler o trabalho</a></div>
+<div class="card"><span class="tag">TCC · 2024 · 1.º autor</span><h3>Adubação fosfatada na cultura do quiabo em sistemas de plantio</h3><p>Agronomia, UNILAB. Fósforo em semeadura direta e transplantio.</p><a href="https://repositorio.unilab.edu.br/jspui/handle/123456789/7142" target="_blank" rel="noopener">Abrir no repositório</a></div>
+<div class="card"><span class="tag">Congresso · 2020 · 1.º autor</span><h3>Acúmulo de biomassa na cultura do amendoim sob estresse salino e hídrico</h3><p>INOVAGRI Meeting Virtual.</p><a href="http://icolibri.com.br/2020/public/__anais/TC1410101.pdf" target="_blank" rel="noopener">Ler o trabalho</a></div>
+<div class="card"><span class="tag">Artigo · 2022 · coautor</span><h3>Gas exchange and growth of zucchini crop subjected to salt and water stress</h3><p>Revista Brasileira de Engenharia Agrícola e Ambiental (Agriambi).</p><a href="https://doi.org/10.1590/1807-1929/agriambi.v26n11p815-822" target="_blank" rel="noopener">Abrir pelo DOI</a></div>
+</div>
+</section>
+
+<section id="artigos">
+<h2>Artigos</h2>
+<p class="lead">Texto curto e direto, para ler no celular entre uma volta e outra na lavoura. Toca num título para abrir.</p>
+
+<details><summary>Como ler uma análise de solo sem desperdiçar adubo</summary>
+<p>A análise não é um papel para guardar na gaveta. Começa pelo pH e pela saturação por bases (V%): se o solo está ácido, a planta não aproveita bem o adubo, por mais caro que ele seja. Depois olha a CTC, que mostra quanto o solo consegue segurar de nutrientes, e só então fósforo, potássio, cálcio e magnésio.</p>
+<p>A ordem certa economiza dinheiro: primeiro corrige a acidez, depois ajusta a adubação à cultura e à meta de produção. Dose sem análise é chute — e chute em adubo sai caro.</p></details>
+
+<details><summary>Calagem e gessagem: qual é a diferença?</summary>
+<p>Calcário corrige a acidez da camada onde é incorporado e fornece cálcio e magnésio. Gesso não corrige pH: ele desce no perfil, leva cálcio para baixo e ajuda a raiz a aprofundar onde há alumínio em subsolo.</p>
+<p>Resumindo: calcário trata a acidez de cima; gesso ajuda a raiz lá embaixo. Um não substitui o outro, e a dose de cada um sai da análise de solo, nas camadas de 0–20 e 20–40 cm.</p></details>
+
+<details><summary>Foliar é complemento, não é a refeição</summary>
+<p>Adubação foliar resolve falta pontual de micronutriente e ajuda em momento de estresse, mas não substitui a adubação de base. Cálcio foliar, por exemplo, não corrige solo ácido; boro em excesso intoxica; e em cultura de ciclo curto é preciso respeitar o intervalo de segurança antes da colheita.</p>
+<p>Pensa assim: a refeição vem do solo e da fertirrigação. O foliar é o ajuste fino.</p></details>
+
+<details><summary>Milho em 4 hectares paga a conta? Quando a estufa faz mais sentido</summary>
+<p>Quatro hectares de milho ou soja dão uma colheita por safra — e, em área pequena, raramente pagam estrutura, equipa e o ano inteiro. Uma estufa bem gerida colhe toda semana: alface, rúcula e folhosas com venda fechada antes de plantar mudam a conta.</p>
+<p>O caminho seguro não é encher a estufa no primeiro dia. É começar com um piloto medido, provar custo e venda em dois ou três ciclos, e só depois escalar. Milho entra como rotação, não como plano principal.</p></details>
+
+<details><summary>Café adensado 3,0 × 0,5 m: vantagens, riscos e manejo</summary>
+<p>Com 6.667 plantas por hectare, o café adensado fecha rápido, aproveita melhor a área e pode produzir bem por planta — 40 sacas por hectare significam cerca de 0,36 kg por planta. Mas ele cobra manejo: cultivar de porte baixo, uma haste só com desbrota rigorosa, poda programada e irrigação no período seco.</p>
+<p>Sem esses cuidados, o adensamento vira sombreamento e doença. Com eles, e começando por um piloto, é um sistema forte para regiões de altitude como o Bié.</p></details>
+</section>
+
+<section id="agro-hoje">
+<h2>Agro hoje</h2>
+<p class="lead">Dólar e clima atualizam ao abrir a página, direto das fontes públicas. As notícias são links para os portais — clica e lê na fonte.</p>
+
+<div class="panel">
+<h3>Dólar</h3>
+<div class="ticker"><span id="ticker">A carregar cotações…</span></div>
+<div class="rates">
+<div><small>USD / BRL</small><b id="usdBrl">—</b><span id="usdBrlVar"></span></div>
+<div><small>USD / Kz (AOA)</small><b id="usdKz">—</b><span id="usdKzVar"></span></div>
+</div>
+<p><small id="fxDate">Fonte: AwesomeAPI. A cotação do kwanza pode vir com data anterior — mostramos sempre a data.</small></p>
+<div class="range">
+<button data-days="7">7 dias</button><button data-days="15" class="on">15 dias</button><button data-days="30">30 dias</button>
+</div>
+<canvas id="fxChart" width="1000" height="360" aria-label="Gráfico do dólar em reais"></canvas>
+</div>
+
+<h3 style="margin:8px 0 14px">Clima agora</h3>
+<div class="cities" id="cities"><p>A carregar o clima…</p></div>
+
+<h3 style="margin:30px 0 10px">Notícias do agro</h3>
+<ul class="news" id="news"><li>A procurar manchetes…</li></ul>
+<p><small>Fontes: Canal Rural, Notícias Agrícolas e Agroportal. Se alguma fonte não responder, os links diretos ficam aqui:
+<a href="https://www.canalrural.com.br/" target="_blank" rel="noopener">Canal Rural</a> ·
+<a href="https://www.noticiasagricolas.com.br/" target="_blank" rel="noopener">Notícias Agrícolas</a> ·
+<a href="https://www.agroportal.pt/" target="_blank" rel="noopener">Agroportal</a></small></p>
+</section>
+
+<section id="contato">
+<h2>Contato</h2>
+<p class="lead">Conta-nos o teu caso: cultura, tamanho da área e o problema principal. Respondemos pelo WhatsApp.</p>
+<form id="contactForm">
+<input name="nome" placeholder="O teu nome" required>
+<input name="local" placeholder="País e cidade">
+<input name="cultura" placeholder="Cultura e tamanho da área (ex.: tomate, 2 ha)">
+<textarea name="problema" rows="4" placeholder="Qual é o principal problema hoje?" required></textarea>
+<button class="send" type="submit">Enviar pelo WhatsApp</button>
+</form>
+<p style="margin-top:18px">WhatsApp: <a href="https://wa.me/5518997666860" target="_blank" rel="noopener">+55 18 99766-6860</a><br>
+E-mail: <a href="mailto:agroagregado@gmail.com">agroagregado@gmail.com</a><br>
+Instagram: <a href="https://www.instagram.com/agroagregado/" target="_blank" rel="noopener">@agroagregado</a> · <a href="https://www.instagram.com/feliciano_agro/" target="_blank" rel="noopener">@feliciano_agro</a></p>
+</section>
+
+<footer>
+<p><strong>AgroAgregado — Consultoria Agronômica</strong><br>
+Diagnosticar, medir e só depois recomendar. Brasil e Angola.</p>
+<p><small>Recomendações de dose neste site são referências gerais. A recomendação final depende de análise de solo e água, da cultura e do produto registado no teu país, respeitando o rótulo.</small></p>
+</footer>
+
+<a class="wa" href="https://wa.me/5518997666860?text=Ol%C3%A1%2C%20sou%20produtor%20e%20quero%20falar%20com%20a%20AgroAgregado." target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=4)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let fxHistory=[];
+async function loadFx(){
+  try{
+    const r=await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,USD-AOA');
+    const j=await r.json();
+    const brl=j.USDBRL, kz=j.USDAOA;
+    if(brl){$('usdBrl').textContent='R$ '+fmt(brl.bid,4);
+      const v=parseFloat(brl.pctChange);$('usdBrlVar').innerHTML='<span class="'+(v>=0?'up':'down')+'">'+(v>=0?'▲':'▼')+' '+fmt(Math.abs(v),2)+'% no dia</span>';}
+    if(kz){$('usdKz').textContent='Kz '+fmt(kz.bid,2);
+      const v=parseFloat(kz.pctChange);$('usdKzVar').innerHTML='<span class="'+(v>=0?'up':'down')+'">'+(v>=0?'▲':'▼')+' '+fmt(Math.abs(v),2)+'%</span>';}
+    const dB=brl?brl.create_date:'', dK=kz?kz.create_date:'';
+    $('fxDate').textContent='Fonte: AwesomeAPI · USD/BRL de '+dB+' · USD/Kz de '+dK;
+    const t='USD/BRL R$ '+(brl?fmt(brl.bid,4):'—')+'   •   USD/Kz Kz '+(kz?fmt(kz.bid,2):'—')+'   •   AgroAgregado — dólar e clima para quem produz   •   ';
+    $('ticker').textContent=t+t;
+  }catch(e){$('ticker').textContent='Cotação indisponível neste momento. Tenta recarregar a página.';}
+  try{
+    const r=await fetch('https://economia.awesomeapi.com.br/json/daily/USD-BRL/30');
+    fxHistory=(await r.json()).map(x=>({t:+x.timestamp*1000,v:parseFloat(x.bid)})).reverse();
+    drawChart(15);
+  }catch(e){}
+}
+function drawChart(days){
+  const c=$('fxChart');if(!c||!fxHistory.length)return;
+  const cutoff=Date.now()-days*864e5;
+  let pts=fxHistory.filter(p=>p.t>=cutoff); if(pts.length<2)pts=fxHistory.slice(-days);
+  const ctx=c.getContext('2d'),W=c.width,H=c.height,pad=46;
+  ctx.clearRect(0,0,W,H);
+  const vs=pts.map(p=>p.v),min=Math.min(...vs),max=Math.max(...vs),span=(max-min)||1;
+  ctx.strokeStyle='#2c4a36';ctx.fillStyle='#b9cbb4';ctx.font='24px Public Sans,sans-serif';
+  for(let i=0;i<=3;i++){const y=pad+(H-2*pad)*i/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();
+    ctx.fillText(fmt(max-span*i/3,3),4,y+8);}
+  ctx.beginPath();
+  pts.forEach((p,i)=>{const x=pad+(W-2*pad)*i/(pts.length-1),y=pad+(H-2*pad)*(1-(p.v-min)/span);
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.strokeStyle='#c9a227';ctx.lineWidth=4;ctx.stroke();
+  ctx.lineTo(W-pad,H-pad);ctx.lineTo(pad,H-pad);ctx.closePath();
+  ctx.fillStyle='rgba(201,162,39,.18)';ctx.fill();
+  ctx.fillStyle='#e9f0e4';
+  const f=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  ctx.fillText(f(pts[0].t),pad,H-10);
+  const last=f(pts[pts.length-1].t);ctx.fillText(last,W-pad-ctx.measureText(last).width,H-10);
+}
+document.querySelectorAll('.range button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.range button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');drawChart(+b.dataset.days);
+}));
+const CITIES=[
+ {n:'Piracicaba · SP',lat:-22.73,lon:-47.65},
+ {n:'Campinas · SP',lat:-22.91,lon:-47.06},
+ {n:'Luanda · Angola',lat:-8.84,lon:13.23},
+ {n:'Huambo · Angola',lat:-12.78,lon:15.74},
+ {n:'Kuito · Bié',lat:-12.38,lon:16.94}];
+function skyKind(code,day){
+  if([95,96,99].includes(code))return['rain','Trovoada'];
+  if([51,53,55,61,63,65,80,81,82].includes(code))return['rain','Chuva'];
+  if([45,48].includes(code))return['cloud','Nevoeiro'];
+  if([2,3].includes(code))return['cloud','Nublado'];
+  if(code===1)return[day?'sun':'night','Poucas nuvens'];
+  return[day?'sun':'night',day?'Sol':'Céu limpo'];
+}
+function skyArt(kind){
+  if(kind==='sun')return '<div class="sun"></div><div class="cloudshape" style="top:64px"></div>';
+  if(kind==='night'){let s='<div class="moon"></div>';for(let i=0;i<22;i++)s+='<span class="star" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*55)+'%"></span>';return s;}
+  if(kind==='rain'){let s='<div class="cloudshape" style="top:10px"></div>';for(let i=0;i<26;i++)s+='<span class="drop" style="left:'+(Math.random()*98)+'%;animation-delay:'+(Math.random())+'s"></span>';return s;}
+  return '<div class="cloudshape" style="top:18px"></div><div class="cloudshape" style="top:52px;animation-delay:-7s;opacity:.7"></div>';
+}
+async function loadWeather(){
+  const box=$('cities');box.innerHTML='';
+  for(const c of CITIES){
+    const el=document.createElement('div');el.className='city cloud';
+    el.innerHTML='<h3>'+c.n+'</h3><p>A carregar…</p>';box.appendChild(el);
+    try{
+      const u='https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,weather_code,is_day,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1';
+      const j=await (await fetch(u)).json();
+      const cur=j.current,day=cur.is_day===1;
+      const [kind,label]=skyKind(cur.weather_code,day);
+      el.className='city '+(kind==='sun'?'':kind);
+      el.innerHTML='<div class="sky">'+skyArt(kind)+'</div><div style="position:relative"><h3>'+c.n+'</h3>'+
+        '<div class="temp">'+Math.round(cur.temperature_2m)+'°C</div>'+
+        '<div>'+label+' · humidade '+Math.round(cur.relative_humidity_2m)+'%</div>'+
+        '<small>Hoje: '+Math.round(j.daily.temperature_2m_min[0])+'° a '+Math.round(j.daily.temperature_2m_max[0])+'°C'+
+        (j.daily.precipitation_probability_max&&j.daily.precipitation_probability_max[0]!=null?' · chuva '+j.daily.precipitation_probability_max[0]+'%':'')+'</small></div>';
+    }catch(e){el.innerHTML='<h3>'+c.n+'</h3><p>Clima indisponível agora.</p>';}
+  }
+}
+async function loadNews(){
+  const feeds=[
+    ['Canal Rural','https://www.canalrural.com.br/feed/'],
+    ['Notícias Agrícolas','https://www.noticiasagricolas.com.br/rss/noticias.xml']];
+  const items=[];
+  for(const [src,url] of feeds){
+    try{
+      const j=await (await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url))).json();
+      (j.items||[]).slice(0,4).forEach(i=>items.push({src,title:i.title,link:i.link,date:i.pubDate}));
+    }catch(e){}
+  }
+  const ul=$('news');
+  if(!items.length){ul.innerHTML='<li>Manchetes indisponíveis neste momento — usa os links das fontes abaixo.</li>';return;}
+  ul.innerHTML=items.map(i=>'<li><a href="'+i.link+'" target="_blank" rel="noopener">'+i.title+'</a><br><small>'+i.src+(i.date?' · '+new Date(i.date).toLocaleDateString('pt-BR'):'')+'</small></li>').join('');
+}
+$('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const msg='Olá, sou '+f.get('nome')+' ('+(f.get('local')||'local não informado')+'). Cultura/área: '+(f.get('cultura')||'—')+'. Problema: '+f.get('problema');
+  window.open('https://wa.me/5518997666860?text='+encodeURIComponent(msg),'_blank');
+});
+loadFx();loadWeather();loadNews();
+</script>
 </body>
 </html>
