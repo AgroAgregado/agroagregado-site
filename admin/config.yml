@@ -2,6 +2,8 @@ backend:
   name: github
   repo: AgroAgregado/agroagregado-site
   branch: main
+  base_url: https://sveltia-cms-auth.agroagregado.workers.dev
+  auth_endpoint: /auth
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 locale: "pt"
